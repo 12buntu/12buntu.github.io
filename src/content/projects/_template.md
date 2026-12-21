@@ -1,0 +1,20 @@
+---
+# Copy this file, rename it (no leading underscore), and fill it in.
+# The file name becomes the URL: my-project.md -> /projects/my-project/
+title: Project title
+summary: One or two sentences shown on the project card (max 200 characters).
+date: 2026-01-01
+tags: [materials, python]
+# cover: ./my-project/cover.jpg   # image path relative to this file
+# coverAlt: Describe the image
+# repo: https://github.com/12buntu/repo-name
+# demo: https://12buntu.github.io/demos/name/
+featured: false
+draft: true
+---
+
+Write the project write-up here in Markdown.
+
+For an interactive demo, rename the file to `.mdx` (after adding the
+`@astrojs/mdx` integration) and import a component, or put a standalone
+page under `src/pages/demos/`.
