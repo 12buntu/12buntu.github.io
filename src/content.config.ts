@@ -16,6 +16,10 @@ const projects = defineCollection({
       coverAlt: z.string().optional(),
       repo: z.url().optional(),
       demo: z.url().optional(),
+      // Optional "Project details" box on the project page.
+      role: z.string().optional(),
+      tools: z.array(z.string()).default([]),
+      duration: z.string().optional(),
       featured: z.boolean().default(false),
       // Drafts show in `npm run dev` but are left out of production builds.
       draft: z.boolean().default(false),

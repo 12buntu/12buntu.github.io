@@ -11,17 +11,17 @@ const shown = featured.length > 0 ? featured : projects.slice(0, 4);
 ---
 
 <Base>
-  <section class="intro">
+  <section class="intro" slot="hero">
     <div class="text">
-      <p class="eyebrow">Materials Science &amp; Engineering</p>
+      <p class="eyebrow">Materials Science &amp; Engineering · NC State</p>
       <h1>Hi, I'm Kyle Hollars.</h1>
       <p class="lede">
         I studied Materials Science and Engineering at NC State University. This site collects projects from my
         research, coursework and side work.
       </p>
       <p class="links">
-        <a href="/projects/">See projects</a>
-        <a href="https://github.com/12buntu">GitHub</a>
+        <a class="button" href="/projects/">See projects</a>
+        <a class="button outline" href="https://github.com/12buntu">GitHub</a>
       </p>
     </div>
     <Image
@@ -46,55 +46,62 @@ const shown = featured.length > 0 ? featured : projects.slice(0, 4);
 <style>
   .intro {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
     align-items: center;
-    margin-bottom: 4rem;
   }
   .eyebrow {
     margin: 0;
-    color: var(--accent);
+    font-family: var(--font-mono);
     font-weight: 600;
-    font-size: 0.9rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    color: var(--orange-light);
   }
   h1 {
-    margin: 0.4rem 0 1rem;
-    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0.6rem 0 1rem;
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    line-height: 1.05;
   }
   .lede {
     margin: 0;
     max-width: 36rem;
     font-size: 1.15rem;
-    color: var(--muted);
   }
   .links {
     display: flex;
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-    font-weight: 600;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin: 1.75rem 0 0;
   }
   .portrait {
     width: 240px;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
+    box-shadow: 10px 10px 0 var(--rust);
   }
   .section-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+  }
+  .section-head a {
+    font-weight: 600;
   }
   @media (max-width: 40rem) {
     .intro {
       grid-template-columns: 1fr;
+      gap: 2rem;
     }
     .portrait {
       grid-row: 1;
-      width: 160px;
+      width: 150px;
+      box-shadow: 6px 6px 0 var(--rust);
     }
   }
 </style>
