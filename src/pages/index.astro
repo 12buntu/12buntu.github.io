@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import { getProjects } from '../lib/projects';
+import portrait from '../assets/kyle-lab.jpg';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured).slice(0, 4);
+const shown = featured.length > 0 ? featured : projects.slice(0, 4);
+---
+
+<Base>
+  <section class="intro">
+    <div class="text">
+      <p class="eyebrow">Materials Science &amp; Engineering</p>
+      <h1>Hi, I'm Kyle Hollars.</h1>
+      <p class="lede">
+        I studied Materials Science and Engineering at NC State University. This site collects projects from my
+        research, coursework and side work.
+      </p>
+      <p class="links">
+        <a href="/projects/">See projects</a>
+        <a href="https://github.com/12buntu">GitHub</a>
+      </p>
+    </div>
+    <Image
+      class="portrait"
+      src={portrait}
+      alt="Kyle Hollars in a lab"
+      widths={[240, 480]}
+      sizes="240px"
+      loading="eager"
+    />
+  </section>
+
+  <section class="projects" aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">{featured.length > 0 ? 'Featured projects' : 'Recent projects'}</h2>
+      {projects.length > shown.length && <a href="/projects/">All projects →</a>}
+    </div>
+    <ProjectGrid projects={shown} />
+  </section>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2.5rem;
+    align-items: center;
+    margin-bottom: 4rem;
+  }
+  .eyebrow {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0.4rem 0 1rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .lede {
+    margin: 0;
+    max-width: 36rem;
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+  .links {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+    font-weight: 600;
+  }
+  .portrait {
+    width: 240px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  @media (max-width: 40rem) {
+    .intro {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      grid-row: 1;
+      width: 160px;
+    }
+  }
+</style>

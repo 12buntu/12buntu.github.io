@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Projects by Kyle Hollars.">
+  <h1>Projects</h1>
+  <p class="lede">Research, coursework and side projects, newest first.</p>
+  <ProjectGrid projects={projects} />
+</Base>
+
+<style>
+  h1 {
+    margin: 0 0 0.5rem;
+  }
+  .lede {
+    margin: 0 0 2rem;
+    color: var(--muted);
+  }
+</style>

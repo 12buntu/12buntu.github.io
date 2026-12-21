@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getProjects, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, date, tags, cover, coverAlt, repo, demo, draft } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+  <article class="prose">
+    <p class="back"><a href="/projects/">← All projects</a></p>
+    <header>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {draft && <span class="draft">Draft (hidden in production)</span>}
+      </p>
+      {
+        tags.length > 0 && (
+          <ul class="tags">
+            {tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        (repo || demo) && (
+          <p class="links">
+            {demo && <a href={demo}>Live demo</a>}
+            {repo && <a href={repo}>Source code</a>}
+          </p>
+        )
+      }
+    </header>
+    {cover && <Image class="cover" src={cover} alt={coverAlt ?? ''} widths={[672, 1344]} sizes="(min-width: 42rem) 42rem, 100vw" />}
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .back {
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+  }
+  h1 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+  }
+  .meta {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+    color: var(--muted);
+  }
+  .draft {
+    color: #b45309;
+    font-weight: 600;
+  }
+  .links {
+    display: flex;
+    gap: 1.25rem;
+    font-weight: 600;
+  }
+  header {
+    margin-bottom: 2rem;
+  }
+  .cover {
+    margin-bottom: 2rem;
+  }
+</style>
