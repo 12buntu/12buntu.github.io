@@ -2,6 +2,7 @@
 # Copy this file, rename it (no leading underscore), and fill it in.
 # The file name becomes the URL: my-project.md -> /projects/my-project/
 title: Project title
+# subtitle: Shown under the title on the project page
 summary: One or two sentences shown on the project card (max 200 characters).
 date: 2026-01-01
 tags: [materials, python]

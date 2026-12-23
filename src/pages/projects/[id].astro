@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, date, tags, cover, coverAlt, repo, demo, draft, role, tools, duration } = project.data;
+const { title, subtitle, summary, date, tags, cover, coverAlt, repo, demo, draft, role, tools, duration } = project.data;
 const { Content } = await render(project);
 
 const details = [
@@ -28,6 +28,7 @@ const details = [
   <div class="head" slot="hero">
     <p class="back"><a href="/projects/">← All projects</a></p>
     <h1>{title}</h1>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
     <div class="meta">
       <time class="label" datetime={date.toISOString()}>{formatDate(date)}</time>
       {draft && <span class="label draft">Draft (hidden in production)</span>}
@@ -123,6 +124,15 @@ const details = [
     max-width: 22em;
     font-size: clamp(1.9rem, 4.5vw, 3rem);
     line-height: 1.08;
+  }
+  .subtitle {
+    margin: -0.3rem 0 1.1rem;
+    text-wrap: balance;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--orange-light);
   }
   .meta {
     display: flex;

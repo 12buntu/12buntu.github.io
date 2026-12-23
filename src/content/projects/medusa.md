@@ -1,5 +1,6 @@
 ---
 title: MEDUSA
+subtitle: Modular, Expandable, Discovery and Understanding Synthesis Apparatus
 summary: An automated system of valves and syringe pumps for liquid and gas transfers under nitrogen, built to speed up polymer-synthesis experiments.
 date: 2026-12-23
 tags: [lab automation, python, flask, raspberry pi, rs-485]
@@ -7,11 +8,11 @@ featured: true
 draft: false
 ---
 
-*Modular, Expandable, Discovery and Understanding Synthesis Apparatus*
-
-**Role:** Sole developer
-
 <div class="skills">
+
+**Role**
+
+Sole developer
 
 **Skills**
 

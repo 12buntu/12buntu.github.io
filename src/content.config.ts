@@ -9,6 +9,8 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // Shown under the title on the project page, e.g. what an acronym stands for.
+      subtitle: z.string().optional(),
       summary: z.string().max(200),
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
