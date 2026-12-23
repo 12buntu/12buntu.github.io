@@ -78,7 +78,33 @@ const details = [
       )
     }
   </div>
+
+  <div id="zoom" class="popup" popover role="dialog" aria-label="Enlarged image">
+    <button type="button" class="popup-close" popovertarget="zoom" popovertargetaction="hide">Close</button>
+    <div class="popup-scroll" tabindex="0" role="region" aria-label="Enlarged image"></div>
+  </div>
 </Base>
+
+<script>
+  // Images in <figure class="zoom"> open larger in the shared #zoom pop-up.
+  const popup = document.getElementById('zoom');
+  const frame = popup?.querySelector('.popup-scroll');
+
+  for (const img of document.querySelectorAll<HTMLImageElement>('figure.zoom img')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'zoom-button';
+    button.title = 'Click to enlarge';
+    img.replaceWith(button);
+    button.append(img);
+    button.addEventListener('click', () => {
+      const large = img.cloneNode() as HTMLImageElement;
+      large.loading = 'eager';
+      frame?.replaceChildren(large);
+      popup?.showPopover();
+    });
+  }
+</script>
 
 <style>
   .back {

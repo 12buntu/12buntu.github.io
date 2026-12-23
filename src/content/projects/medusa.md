@@ -54,13 +54,27 @@ This implementation of the *MEDUSA* is based on the work done at the [Matter Lab
 
 ## Making transfers accurate
 
-**Problem:** About 0.2-0.6 mL of liquid per tubing segment stays in the tubing and valves between each vessel and the pump, which increases error, especially in small transfers. The typical solution, pushing gas through the system to ensure all liquid is dispensed, does not provide accurate results for organic solvents.
+**Problem:** About 0.2-0.6 mL of liquid per tubing segment stays in the tubing and valves between each vessel and the pump, "<button type="button" class="popup-link" popovertarget="dead-volume">dead volume</button>," which increases error, especially in small transfers. The typical solution, pushing gas through the system to ensure all liquid is dispensed, does not provide accurate results for organic solvents.
+
+<div id="dead-volume" class="popup" popover role="dialog" aria-label="How dead volume is tracked">
+<button type="button" class="popup-close" popovertarget="dead-volume" popovertargetaction="hide">Close</button>
+<div class="popup-scroll" tabindex="0" role="region" aria-label="Dead volume diagram">
+
+![Three-step diagram of dead-volume tracking. First, the pump draws 1.4 mL for a 1.0 mL request, because the lines hold 0.4 mL. Second, 1.0 mL arrives in vial 1 and the extra 0.4 mL stays in the lines. Third, for vial 2 the pump draws only 1.1 mL, because most of the path already holds the reagent.](./medusa/dead-volume.png)
+
+</div>
+</div>
 
 **What I did:** I modeled this dead volume from the tubing length, diameter, and valve internals, and wrote software to track which liquid was in each line. I verified the efficacy of this solution by performing gravimetric calibrations, and created an interface for researchers to configure line-length and dead-volume parameters.
 
 **Result:** A well-calibrated system that typically has an error below 10-15 μL.
 
-> **[TODO: insert calibration plot]**
+<figure class="zoom">
+
+![Two scatter plots of requested volumes from 0.1 to 0.6 mL. Delivered volume follows the exact-match line closely. Errors range from about -17 to +12 microliters for first transfers through an unprimed line. For second transfers through a primed line, most are within 6 microliters and the largest is -13.](./medusa/calibration.svg)
+
+<figcaption>An example calibration data run, shown for illustration. Dioxane transfers were weighed and converted to volume. Two transfers left out of the original error analysis are not plotted.</figcaption>
+</figure>
 
 ## Making it usable by other researchers
 
@@ -81,21 +95,21 @@ This implementation of the *MEDUSA* is based on the work done at the [Matter Lab
 </div>
 </div>
 
-<figure>
+<figure class="zoom">
 
 ![Graph editor showing a pump connected to two valves, which branch out to vials](./medusa/graph-editor.png)
 
 <figcaption>The visual editor for the device connection graph.</figcaption>
 </figure>
 
-<figure>
+<figure class="zoom">
 
 ![YAML editor with a form for stages and actions beside the generated YAML](./medusa/yaml-editor.png)
 
 <figcaption>The YAML procedure editor, with the generated file on the right.</figcaption>
 </figure>
 
-<figure>
+<figure class="zoom">
 
 ![Run interface showing experiment status, a manual intervention prompt and launch controls](./medusa/run-interface.png)
 
