@@ -11,7 +11,19 @@ draft: false
 
 **Role:** Sole developer
 
-**Skills:** Laboratory automation, RS-485 device integration, Python, Flask, Raspberry Pi, gravimetric calibration, chemical compatibility
+<div class="skills">
+
+**Skills**
+
+- Laboratory automation
+- RS-485 device integration
+- Python
+- Flask
+- Raspberry Pi
+- Gravimetric calibration
+- Chemical compatibility
+
+</div>
 
 The *MEDUSA* is the main project I have worked on throughout my undergraduate career. At its core, it is a system of controllable valves and syringe pumps, connected to a Schlenk line, designed to enable automated liquid and gas transfers between source containers and vials, all under a nitrogen environment. This implementation of the *MEDUSA* is intended to accelerate polymer-synthesis experiments and enable high-throughput experimentation. Because many variations of an experiment can be run in parallel, large parameter spaces can be systematically explored.
 
@@ -21,7 +33,12 @@ This implementation of the *MEDUSA* is based on the work done at the [Matter Lab
 
 **Problem:** Toluene, a common solvent in polymer synthesis, degrades many plastics. Although the valves had ceramic wetted surfaces, incidental exposure to solvent led to swelling and fracture in the PPS-plastic front plates.
 
-> **[TODO: insert photo]**
+<figure>
+
+![A selector valve whose black plastic front plate has cracked and broken away, exposing the ceramic face underneath](./medusa/broken-valve.jpg)
+
+<figcaption>A fractured PPS front plate, with the ceramic face visible underneath.</figcaption>
+</figure>
 
 **What I did:** I selected FEP tubing and PEEK or PTFE fittings to ensure that wetted surfaces would not degrade. After the incidental exposure caused the PPS front-plates to break, I worked with Runze, our supplier, to obtain all-ceramic equivalents.
 
@@ -37,7 +54,7 @@ This implementation of the *MEDUSA* is based on the work done at the [Matter Lab
 
 ## Making transfers accurate
 
-**Problem:** About 0.2-0.6 mL per tubing segment of liquid stays in the tubing and valves between each vessel and the pump, which increases error, especially in small transfers. The typical solution, pushing gas through the system to ensure all liquid is dispensed, does not provide accurate results for organic solvents.
+**Problem:** About 0.2-0.6 mL of liquid per tubing segment stays in the tubing and valves between each vessel and the pump, which increases error, especially in small transfers. The typical solution, pushing gas through the system to ensure all liquid is dispensed, does not provide accurate results for organic solvents.
 
 **What I did:** I modeled this dead volume from the tubing length, diameter, and valve internals, and wrote software to track which liquid was in each line. I verified the efficacy of this solution by performing gravimetric calibrations, and created an interface for researchers to configure line-length and dead-volume parameters.
 
@@ -52,10 +69,40 @@ This implementation of the *MEDUSA* is based on the work done at the [Matter Lab
 **What I did:** I built three web apps:
 
 - A visual editor for the device connection graph
-- A YAML procedure format **[TODO: link to explanation pop-up]**, interpreter, and editor, with timed stages and replicate groups.
+- A <button type="button" class="popup-link" popovertarget="yaml-format">YAML procedure format</button>, interpreter, and editor, with timed stages and replicate groups.
 - A run interface that simulates experiments, executes them, shows live device state and logs, restarts from a chosen step, and uploads records to the electronic lab notebook
 
-> **[TODO: insert screenshots, later link to live demo]**
+<div id="yaml-format" class="popup" popover role="dialog" aria-label="How the YAML procedure format works">
+<button type="button" class="popup-close" popovertarget="yaml-format" popovertargetaction="hide">Close</button>
+<div class="popup-scroll" tabindex="0" role="region" aria-label="YAML format diagram">
+
+![Diagram of the YAML interpreter working through one stage. It reads the init stage, finds the treatments that match it, makes a transfer for each vial, fills in default settings from the metadata, copies the heat and stir action, then moves on to the end stage. The result is a compiled YAML file listing every step.](./medusa/yaml-format.png)
+
+</div>
+</div>
+
+<figure>
+
+![Graph editor showing a pump connected to two valves, which branch out to vials](./medusa/graph-editor.png)
+
+<figcaption>The visual editor for the device connection graph.</figcaption>
+</figure>
+
+<figure>
+
+![YAML editor with a form for stages and actions beside the generated YAML](./medusa/yaml-editor.png)
+
+<figcaption>The YAML procedure editor, with the generated file on the right.</figcaption>
+</figure>
+
+<figure>
+
+![Run interface showing experiment status, a manual intervention prompt and launch controls](./medusa/run-interface.png)
+
+<figcaption>The run interface, paused for a manual step.</figcaption>
+</figure>
+
+> **[TODO: link to live demo]**
 
 I used Anthropic's Claude models to accelerate interface development. The specific workflow changed a lot as tools advanced and I learned to improve my ability to use them. I would typically consult researchers to identify sources of unnecessary friction, determine if they could be reasonably eliminated by an interface change, plan the specific additional feature or workflow improvement, describe the proposed interface/API change as a prompt in Claude Code, and allow Claude to write it into an interface feature. Afterwards, I would carefully test it to ensure that the feature worked as expected and did not introduce unexpected bugs.
 
