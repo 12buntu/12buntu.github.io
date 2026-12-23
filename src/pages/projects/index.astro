@@ -7,17 +7,20 @@ const projects = await getProjects();
 ---
 
 <Base title="Projects" description="Projects by Kyle Hollars.">
-  <h1>Projects</h1>
-  <p class="lede">Research, coursework and side projects, newest first.</p>
+  <div slot="hero">
+    <h1>Projects</h1>
+    <p class="lede">Research, coursework and side projects, newest first.</p>
+  </div>
   <ProjectGrid projects={projects} />
 </Base>
 
 <style>
   h1 {
     margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 5vw, 3rem);
   }
   .lede {
-    margin: 0 0 2rem;
-    color: var(--muted);
+    margin: 0;
+    font-size: 1.15rem;
   }
 </style>

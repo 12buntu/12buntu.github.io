@@ -9,6 +9,10 @@ tags: [materials, python]
 # coverAlt: Describe the image
 # repo: https://github.com/12buntu/repo-name
 # demo: https://12buntu.github.io/demos/name/
+# Optional "Project details" box on the project page:
+# role: Team lead, 4 people
+# tools: [Python, XRD, SEM]
+# duration: Two semesters
 featured: false
 draft: true
 ---

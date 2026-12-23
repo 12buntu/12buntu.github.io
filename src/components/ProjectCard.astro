@@ -13,7 +13,7 @@ const { title, summary, date, tags, cover, coverAlt, draft } = project.data;
 <article class="card">
   {cover && <Image src={cover} alt={coverAlt ?? ''} widths={[400, 800]} sizes="(min-width: 60rem) 28rem, 100vw" />}
   <div class="body">
-    <p class="meta">
+    <p class="meta label">
       <time datetime={date.toISOString()}>{formatDate(date)}</time>
       {draft && <span class="draft">Draft</span>}
     </p>
@@ -37,15 +37,14 @@ const { title, summary, date, tags, cover, coverAlt, draft } = project.data;
     display: flex;
     flex-direction: column;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    border: 2px solid var(--border);
     overflow: hidden;
     transition: border-color 0.15s ease, transform 0.15s ease;
   }
   .card:hover,
   .card:focus-within {
-    border-color: var(--accent);
-    transform: translateY(-2px);
+    border-color: var(--rust);
+    transform: translateY(-3px);
   }
   .card :global(img) {
     aspect-ratio: 16 / 9;
@@ -53,26 +52,28 @@ const { title, summary, date, tags, cover, coverAlt, draft } = project.data;
     width: 100%;
   }
   .body {
-    padding: 1.1rem 1.25rem 1.25rem;
+    padding: 1.1rem 1.25rem 1.35rem;
   }
   .meta {
     display: flex;
     gap: 0.6rem;
     margin: 0;
-    font-size: 0.85rem;
-    color: var(--muted);
   }
   .draft {
-    color: #b45309;
-    font-weight: 600;
+    color: var(--link);
+    font-weight: 700;
   }
   h3 {
-    margin: 0.3rem 0 0.4rem;
-    font-size: 1.2rem;
+    margin: 0.35rem 0 0.5rem;
+    font-size: 1.25rem;
   }
   h3 a {
-    color: var(--text);
+    color: var(--heading);
     text-decoration: none;
+  }
+  h3 a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--rust);
   }
   /* Make the whole card clickable via the title link. */
   h3 a::after {
@@ -81,7 +82,7 @@ const { title, summary, date, tags, cover, coverAlt, draft } = project.data;
     inset: 0;
   }
   .summary {
-    margin: 0 0 0.9rem;
+    margin: 0 0 1rem;
     color: var(--muted);
   }
   @media (prefers-reduced-motion: reduce) {

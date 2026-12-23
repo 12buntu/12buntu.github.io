@@ -14,19 +14,23 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, date, tags, cover, coverAlt, repo, demo, draft } = project.data;
+const { title, summary, date, tags, cover, coverAlt, repo, demo, draft, role, tools, duration } = project.data;
 const { Content } = await render(project);
+
+const details = [
+  { label: 'Role', value: role },
+  { label: 'Tools', value: tools.join(', ') },
+  { label: 'Duration', value: duration },
+].filter((d) => d.value);
 ---
 
 <Base title={title} description={summary}>
-  <article class="prose">
+  <div class="head" slot="hero">
     <p class="back"><a href="/projects/">← All projects</a></p>
-    <header>
-      <h1>{title}</h1>
-      <p class="meta">
-        <time datetime={date.toISOString()}>{formatDate(date)}</time>
-        {draft && <span class="draft">Draft (hidden in production)</span>}
-      </p>
+    <h1>{title}</h1>
+    <div class="meta">
+      <time class="label" datetime={date.toISOString()}>{formatDate(date)}</time>
+      {draft && <span class="label draft">Draft (hidden in production)</span>}
       {
         tags.length > 0 && (
           <ul class="tags">
@@ -36,48 +40,137 @@ const { Content } = await render(project);
           </ul>
         )
       }
+    </div>
+    {
+      (repo || demo) && (
+        <p class="links">
+          {demo && <a class="button" href={demo}>Live demo</a>}
+          {repo && <a class={demo ? 'button outline' : 'button'} href={repo}>Source code</a>}
+        </p>
+      )
+    }
+  </div>
+
+  <div class="layout">
+    <article class="panel">
       {
-        (repo || demo) && (
-          <p class="links">
-            {demo && <a href={demo}>Live demo</a>}
-            {repo && <a href={repo}>Source code</a>}
-          </p>
+        cover && (
+          <Image class="cover" src={cover} alt={coverAlt ?? ''} widths={[672, 1344]} sizes="(min-width: 46rem) 42rem, 100vw" />
         )
       }
-    </header>
-    {cover && <Image class="cover" src={cover} alt={coverAlt ?? ''} widths={[672, 1344]} sizes="(min-width: 42rem) 42rem, 100vw" />}
-    <Content />
-  </article>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+    {
+      details.length > 0 && (
+        <aside class="details" aria-labelledby="details-heading">
+          <h2 id="details-heading">Project details</h2>
+          <dl>
+            {details.map((d) => (
+              <div>
+                <dt>{d.label}</dt>
+                <dd>{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      )
+    }
+  </div>
 </Base>
 
 <style>
   .back {
-    margin: 0 0 1.5rem;
-    font-size: 0.95rem;
+    margin: 0 0 1.25rem;
+    font-weight: 600;
+  }
+  .back a {
+    color: var(--orange-light);
+    text-decoration: none;
+  }
+  .back a:hover {
+    text-decoration: underline;
   }
   h1 {
-    margin: 0 0 0.4rem;
-    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin: 0 0 0.9rem;
+    max-width: 22em;
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    line-height: 1.08;
   }
   .meta {
     display: flex;
-    gap: 0.75rem;
-    margin: 0 0 0.75rem;
-    color: var(--muted);
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
   }
-  .draft {
-    color: #b45309;
-    font-weight: 600;
+  .meta .label {
+    color: var(--parchment);
+  }
+  .meta .draft {
+    color: var(--orange-light);
   }
   .links {
     display: flex;
-    gap: 1.25rem;
-    font-weight: 600;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin: 1.5rem 0 0;
   }
-  header {
-    margin-bottom: 2rem;
+  .layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  .panel {
+    flex: 999 1 34rem;
+    min-width: 0;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    padding: clamp(1.25rem, 4vw, 2.75rem);
   }
   .cover {
+    width: 100%;
     margin-bottom: 2rem;
+  }
+  .prose :global(h2) {
+    margin: 2.25rem 0 0.6rem;
+    font-size: 1.6rem;
+  }
+  .prose :global(h3) {
+    margin: 1.75rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+  .prose > :global(:first-child) {
+    margin-top: 0;
+  }
+  .prose > :global(:last-child) {
+    margin-bottom: 0;
+  }
+  .details {
+    flex: 1 1 15rem;
+    background: var(--pine);
+    color: var(--parchment);
+    border-top: 6px solid var(--rust);
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  .details h2 {
+    margin: 0 0 1rem;
+    font-size: 1.2rem;
+    color: var(--parchment);
+  }
+  .details dl {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+  }
+  dt {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--orange-light);
+  }
+  dd {
+    margin: 0;
   }
 </style>
