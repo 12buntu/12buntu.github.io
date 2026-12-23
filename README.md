@@ -16,6 +16,7 @@ npm run preview   # serve the production build
 1. Copy `src/content/projects/_template.md` to `src/content/projects/<slug>.md`.
 2. Fill in the frontmatter (validated by the schema in `src/content.config.ts`) and write the page.
 3. Put images next to the file and reference them with a relative path (`cover: ./<slug>/cover.jpg`).
+   To let readers enlarge an image, wrap it in `<figure class="zoom">` (see `medusa.md`).
 4. Set `draft: false` to publish. `featured: true` puts it on the home page.
 
 Interactive demos: add `@astrojs/mdx` (`npx astro add mdx`) to embed components in a project page, or

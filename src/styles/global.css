@@ -333,3 +333,21 @@ figcaption {
   background: var(--surface);
   border: 2px solid var(--pine);
 }
+
+/* Added around images in <figure class="zoom"> by the project page script. */
+.zoom-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-in;
+}
+
+.zoom-button img {
+  width: 100%;
+}
+
+.zoom-button:hover img {
+  border-color: var(--rust);
+}
