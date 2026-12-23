@@ -17,6 +17,8 @@ const projects = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().optional(),
       repo: z.url().optional(),
+      // For projects with several repositories; each link is labeled with the repository name.
+      repos: z.array(z.url()).default([]),
       demo: z.url().optional(),
       // Optional "Project details" box on the project page.
       role: z.string().optional(),

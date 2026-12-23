@@ -359,3 +359,30 @@ figcaption {
 .zoom-button:hover img {
   border-color: var(--rust);
 }
+
+/* Tall images are fitted to the window height instead of filling the width. */
+.popup-scroll img.portrait {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(94vh - 7rem);
+  margin: 0 auto;
+}
+
+/* Row of captioned photos; scrolls sideways on small screens. */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12rem, 1fr);
+  gap: 1rem;
+  overflow-x: auto;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
