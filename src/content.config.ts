@@ -9,12 +9,16 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      // Shown under the title on the project page, e.g. what an acronym stands for.
+      subtitle: z.string().optional(),
       summary: z.string().max(200),
       date: z.coerce.date(),
       tags: z.array(z.string()).default([]),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       repo: z.url().optional(),
+      // For projects with several repositories; each link is labeled with the repository name.
+      repos: z.array(z.url()).default([]),
       demo: z.url().optional(),
       // Optional "Project details" box on the project page.
       role: z.string().optional(),

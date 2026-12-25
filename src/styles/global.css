@@ -303,7 +303,7 @@ figcaption {
   max-width: none;
 }
 
-/* Boxed skills list in a write-up: a bold "Skills" line followed by a bullet list. */
+/* Boxed role and skills in a write-up: bold labels, each followed by a line or a bullet list. */
 .skills {
   margin: 1.5rem 0;
   padding: 1rem 1.25rem 1.25rem;
@@ -314,7 +314,15 @@ figcaption {
 
 .skills p {
   margin: 0 0 0.6rem;
+}
+
+.skills p:has(> strong:only-child) {
+  margin-bottom: 0.3rem;
   color: var(--heading);
+}
+
+.skills p:not(:has(> strong)) {
+  margin-bottom: 1rem;
 }
 
 .skills ul {
@@ -350,4 +358,31 @@ figcaption {
 
 .zoom-button:hover img {
   border-color: var(--rust);
+}
+
+/* Tall images are fitted to the window height instead of filling the width. */
+.popup-scroll img.portrait {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(94vh - 7rem);
+  margin: 0 auto;
+}
+
+/* Row of captioned photos; scrolls sideways on small screens. */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(12rem, 1fr);
+  gap: 1rem;
+  overflow-x: auto;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
 }

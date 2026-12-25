@@ -14,7 +14,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { title, summary, date, tags, cover, coverAlt, repo, demo, draft, role, tools, duration } = project.data;
+const { title, subtitle, summary, date, tags, cover, coverAlt, repo, repos, demo, draft, role, tools, duration } = project.data;
 const { Content } = await render(project);
 
 const details = [
@@ -28,6 +28,7 @@ const details = [
   <div class="head" slot="hero">
     <p class="back"><a href="/projects/">← All projects</a></p>
     <h1>{title}</h1>
+    {subtitle && <p class="subtitle">{subtitle}</p>}
     <div class="meta">
       <time class="label" datetime={date.toISOString()}>{formatDate(date)}</time>
       {draft && <span class="label draft">Draft (hidden in production)</span>}
@@ -42,10 +43,13 @@ const details = [
       }
     </div>
     {
-      (repo || demo) && (
+      (repo || demo || repos.length > 0) && (
         <p class="links">
           {demo && <a class="button" href={demo}>Live demo</a>}
           {repo && <a class={demo ? 'button outline' : 'button'} href={repo}>Source code</a>}
+          {repos.map((url) => (
+            <a class="button outline" href={url}>GitHub: {url.split('/').pop()}</a>
+          ))}
         </p>
       )
     }
@@ -100,6 +104,7 @@ const details = [
     button.addEventListener('click', () => {
       const large = img.cloneNode() as HTMLImageElement;
       large.loading = 'eager';
+      large.classList.toggle('portrait', img.naturalHeight > img.naturalWidth);
       frame?.replaceChildren(large);
       popup?.showPopover();
     });
@@ -123,6 +128,15 @@ const details = [
     max-width: 22em;
     font-size: clamp(1.9rem, 4.5vw, 3rem);
     line-height: 1.08;
+  }
+  .subtitle {
+    margin: -0.3rem 0 1.1rem;
+    text-wrap: balance;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--orange-light);
   }
   .meta {
     display: flex;

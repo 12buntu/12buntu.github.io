@@ -1,17 +1,48 @@
 ---
 title: MEDUSA
+subtitle: Modular, Expandable, Discovery and Understanding Synthesis Apparatus
 summary: An automated system of valves and syringe pumps for liquid and gas transfers under nitrogen, built to speed up polymer-synthesis experiments.
 date: 2026-12-23
 tags: [lab automation, python, flask, raspberry pi, rs-485]
+demo: https://12buntu.github.io/medusa-demos-site/
+repos:
+  - https://github.com/ddomlab/medusa-apps
+  - https://github.com/ddomlab/medusa-server
+  - https://github.com/12buntu/medusa-demos-site
 featured: true
 draft: false
 ---
 
-*Modular, Expandable, Discovery and Understanding Synthesis Apparatus*
+<div class="gallery">
 
-**Role:** Sole developer
+<figure class="zoom">
+
+![Fume hood holding a glass Schlenk line, a black gas manifold, two selector valves, a syringe pump, control electronics and a hotplate with vials](./medusa/full-setup.jpg)
+
+<figcaption>The full setup in the fume hood.</figcaption>
+</figure>
+
+<figure class="zoom">
+
+![Round flask of yellow solution next to a rack of capped vials, with many clear tubes running to them](./medusa/solution-flask.jpg)
+
+<figcaption>A solution flask beside the vials, with the gas manifold above.</figcaption>
+</figure>
+
+<figure class="zoom">
+
+![Ring of red-capped vials in a blue heating block, each pierced by needles joined to thin liquid lines and wider gas lines](./medusa/vials-hotplate.jpg)
+
+<figcaption>Vials on the hotplate, connected to the liquid and gas lines.</figcaption>
+</figure>
+
+</div>
 
 <div class="skills">
+
+**Role**
+
+Sole developer
 
 **Skills**
 
@@ -28,6 +59,13 @@ draft: false
 The *MEDUSA* is the main project I have worked on throughout my undergraduate career. At its core, it is a system of controllable valves and syringe pumps, connected to a Schlenk line, designed to enable automated liquid and gas transfers between source containers and vials, all under a nitrogen environment. This implementation of the *MEDUSA* is intended to accelerate polymer-synthesis experiments and enable high-throughput experimentation. Because many variations of an experiment can be run in parallel, large parameter spaces can be systematically explored.
 
 This implementation of the *MEDUSA* is based on the work done at the [Matter Lab](https://matter.toronto.edu/), which provided device drivers, path-planning and volume tracking code, and guidance choosing hardware components ([paper](https://doi.org/10.1016/j.device.2024.100567), [GitLab repository](https://gitlab.com/aspuru-guzik-group/self-driving-lab)). This project was funded by and conducted in the [Data Driven Organic Materials Lab](https://ddomlab.org/).
+
+<figure class="zoom">
+
+![Diagram of the MEDUSA hardware. A syringe pump connects to reagent, waste and rinse solvent bottles, and to two rotary selector valves that feed reaction vials on a hotplate. A nitrogen and vacuum manifold connects to each vial and to the pump.](./medusa/hardware.png)
+
+<figcaption>How the hardware connects. The syringe pump sends liquid through two selector valves to the vials, and the manifold supplies nitrogen or vacuum.</figcaption>
+</figure>
 
 ## Making the system robust
 
@@ -116,7 +154,7 @@ This implementation of the *MEDUSA* is based on the work done at the [Matter Lab
 <figcaption>The run interface, paused for a manual step.</figcaption>
 </figure>
 
-> **[TODO: link to live demo]**
+You can try all three interfaces in the [live demo](https://12buntu.github.io/medusa-demos-site/). It runs in your browser with a simulated server, so no hardware is connected. The code is on GitHub: [medusa-apps](https://github.com/ddomlab/medusa-apps), [medusa-server](https://github.com/ddomlab/medusa-server) and the [demo site](https://github.com/12buntu/medusa-demos-site).
 
 I used Anthropic's Claude models to accelerate interface development. The specific workflow changed a lot as tools advanced and I learned to improve my ability to use them. I would typically consult researchers to identify sources of unnecessary friction, determine if they could be reasonably eliminated by an interface change, plan the specific additional feature or workflow improvement, describe the proposed interface/API change as a prompt in Claude Code, and allow Claude to write it into an interface feature. Afterwards, I would carefully test it to ensure that the feature worked as expected and did not introduce unexpected bugs.
 
