@@ -13,6 +13,35 @@ featured: true
 draft: false
 ---
 
+<div class="skills">
+
+**Role**
+
+Sole developer
+
+**Skills**
+
+- Laboratory automation
+- RS-485 device integration
+- Python
+- Flask
+- Raspberry Pi
+- Gravimetric calibration
+- Chemical compatibility
+
+</div>
+
+<figure class="zoom">
+
+![Diagram of the MEDUSA hardware. A syringe pump connects to reagent, waste and rinse solvent bottles, and to two rotary selector valves that feed reaction vials on a hotplate. A nitrogen and vacuum manifold connects to each vial and to the pump.](./medusa/hardware.png)
+
+<figcaption>How the hardware connects. The syringe pump sends liquid through two selector valves to the vials, and the manifold supplies nitrogen or vacuum.</figcaption>
+</figure>
+
+The *MEDUSA* is the main project I have worked on throughout my undergraduate career. At its core, it is a system of controllable valves and syringe pumps, connected to a Schlenk line, designed to enable automated liquid and gas transfers between source containers and vials, all under a nitrogen environment. This implementation of the *MEDUSA* is intended to accelerate polymer-synthesis experiments and enable high-throughput experimentation. Because many variations of an experiment can be run in parallel, large parameter spaces can be systematically explored.
+
+This implementation of the *MEDUSA* is based on the work done at the [Matter Lab](https://matter.toronto.edu/), which provided device drivers, path-planning and volume tracking code, and guidance choosing hardware components ([paper](https://doi.org/10.1016/j.device.2024.100567), [GitLab repository](https://gitlab.com/aspuru-guzik-group/self-driving-lab)). This project was funded by and conducted in the [Data Driven Organic Materials Lab](https://ddomlab.org/).
+
 <div class="gallery">
 
 <figure class="zoom">
@@ -37,35 +66,6 @@ draft: false
 </figure>
 
 </div>
-
-<div class="skills">
-
-**Role**
-
-Sole developer
-
-**Skills**
-
-- Laboratory automation
-- RS-485 device integration
-- Python
-- Flask
-- Raspberry Pi
-- Gravimetric calibration
-- Chemical compatibility
-
-</div>
-
-The *MEDUSA* is the main project I have worked on throughout my undergraduate career. At its core, it is a system of controllable valves and syringe pumps, connected to a Schlenk line, designed to enable automated liquid and gas transfers between source containers and vials, all under a nitrogen environment. This implementation of the *MEDUSA* is intended to accelerate polymer-synthesis experiments and enable high-throughput experimentation. Because many variations of an experiment can be run in parallel, large parameter spaces can be systematically explored.
-
-This implementation of the *MEDUSA* is based on the work done at the [Matter Lab](https://matter.toronto.edu/), which provided device drivers, path-planning and volume tracking code, and guidance choosing hardware components ([paper](https://doi.org/10.1016/j.device.2024.100567), [GitLab repository](https://gitlab.com/aspuru-guzik-group/self-driving-lab)). This project was funded by and conducted in the [Data Driven Organic Materials Lab](https://ddomlab.org/).
-
-<figure class="zoom">
-
-![Diagram of the MEDUSA hardware. A syringe pump connects to reagent, waste and rinse solvent bottles, and to two rotary selector valves that feed reaction vials on a hotplate. A nitrogen and vacuum manifold connects to each vial and to the pump.](./medusa/hardware.png)
-
-<figcaption>How the hardware connects. The syringe pump sends liquid through two selector valves to the vials, and the manifold supplies nitrogen or vacuum.</figcaption>
-</figure>
 
 ## Making the system robust
 
